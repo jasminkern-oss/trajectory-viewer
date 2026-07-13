@@ -162,6 +162,8 @@ header.app-header {
 }
 
 .context-section,
+.final-answer-section,
+.usage-section,
 .step-block {
   background: #fff;
   border: 1px solid #e2e6ef;
@@ -170,7 +172,13 @@ header.app-header {
   overflow: hidden;
 }
 
+.final-answer-section {
+  border-color: #b7c4f0;
+}
+
 .context-section > summary,
+.final-answer-section > summary,
+.usage-section > summary,
 .step-summary {
   list-style: none;
   cursor: pointer;
@@ -183,9 +191,54 @@ header.app-header {
 }
 
 .context-section > summary::-webkit-details-marker,
+.final-answer-section > summary::-webkit-details-marker,
+.usage-section > summary::-webkit-details-marker,
 .step-summary::-webkit-details-marker,
 .event-summary::-webkit-details-marker {
   display: none;
+}
+
+.final-answer-body {
+  border-top: 1px solid #eef1f6;
+  padding: 12px 16px;
+}
+
+.final-answer-paths {
+  margin-top: 10px;
+}
+
+.final-answer-paths-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6a7288;
+  margin-bottom: 6px;
+}
+
+.final-answer-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #33406b;
+  padding: 4px 0;
+}
+
+.usage-grid {
+  border-top: 1px solid #eef1f6;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.usage-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f1b3d;
+}
+
+.usage-label {
+  font-size: 11px;
+  color: #6a7288;
+  margin-top: 2px;
 }
 
 .chevron {
@@ -281,6 +334,7 @@ details[open] > summary .chevron {
 
 .pill-step { background: #eceff4; color: #4a5568; }
 .pill-reasoning { background: #ede7f6; color: #6a1b9a; }
+.pill-message { background: #e8eaf6; color: #303f9f; }
 .pill-tool_call { background: #e0f2f1; color: #00695c; }
 .pill-configure { background: #fff3e0; color: #e65100; }
 .pill-other { background: #f5f5f5; color: #616161; }
